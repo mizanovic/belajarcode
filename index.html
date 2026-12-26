@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman Pertamaku</title>
+
+  <!-- BAGIAN 2: CSS = tampilan (warna, ukuran, jarak) -->
+  <style>
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      background: #eef4f1;
+      color: #1d2b26;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+    }
+    h1 {
+      margin-top: 0;
+      line-height: 1.2;
+      color: #17694c;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #17694c;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BAGIAN 1: HTML = isi halaman (judul, teks, tombol) -->
+  <main>
+    <h1>Halo, ini halaman pertamaku!</h1>
+    <p>Aku sedang belajar membuat halaman web.</p>
+    <button id="tombol">Klik aku</button>
+    <p id="pesan" aria-live="polite">Tombolnya belum diklik.</p>
+  </main>
+
+  <!-- BAGIAN 3: JavaScript = perilaku (apa yang terjadi saat diklik) -->
+  <script>
+    const tombol = document.getElementById("tombol");
+    const pesan = document.getElementById("pesan");
+    let jumlah = 0;
+
+    tombol.addEventListener("click", function () {
+      jumlah = jumlah + 1;
+      pesan.textContent = "Tombol sudah diklik " + jumlah + " kali.";
+    });
+  </script>
+
+</body>
+</html>
