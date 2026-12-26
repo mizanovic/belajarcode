@@ -199,7 +199,7 @@
       let jumlah = 0;
 
       for (const catatan of pengeluaran) {
-        jumlah = jumlah + catatan.harga;
+        jumlah = catatan.harga;
         daftar.append(buatBaris(catatan));
       }
 
