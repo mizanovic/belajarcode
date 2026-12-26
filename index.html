@@ -81,7 +81,7 @@
 	const sapaan = document.getElementById("sapaan");
 
 	sapa.addEventListener("click", function () {
-	if (nama.value === "") {
+	if (nama.value.trim() === "") {
 		sapaan.textContent = "Isi namamu dulu, ya.";
 	} else {
     sapaan.textContent = "Halo, " + nama.value + "! Salam kenal.";
