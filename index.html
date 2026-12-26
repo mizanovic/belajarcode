@@ -10,7 +10,7 @@
     body {
       margin: 0;
       padding: 48px 20px;
-      background: #8e5bd0;
+      background: purple;
       color: #1d2b26;
       font-family: system-ui, sans-serif;
       line-height: 1.6;
@@ -31,7 +31,7 @@
       padding: 12px 20px;
       border: none;
       border-radius: 8px;
-      background: #6b35b0;
+      background: gray;
       color: white;
       font-size: 16px;
       cursor: pointer;
@@ -42,14 +42,17 @@
 
   <!-- BAGIAN 1: HTML = isi halaman (judul, teks, tombol) -->
   <main>
-    <h1>Halo, ini halaman pertamaku!</h1>
+    <h1>Halo, aku berhasil, ini halaman pertamaku!</h1>
     <p>Aku sedang belajar membuat halaman web.</p>
-    <button id="tombol">Klik aku</button>
+	<p>Doakan aku berhasil.</p>
+    <button id="tombol">Pencet aku</button>
+	<button id="reset">Reset</button>
     <p id="pesan" aria-live="polite">Tombolnya belum diklik.</p>
   </main>
 
   <!-- BAGIAN 3: JavaScript = perilaku (apa yang terjadi saat diklik) -->
   <script>
+
     const tombol = document.getElementById("tombol");
     const pesan = document.getElementById("pesan");
     let jumlah = 0;
@@ -57,7 +60,18 @@
     tombol.addEventListener("click", function () {
       jumlah = jumlah + 1;
       pesan.textContent = "Tombol sudah diklik " + jumlah + " kali.";
-    });
+	
+	if (jumlah === 5) {
+	pesan.textContent = "Hore, sudah 5 kali!";
+	}
+	});
+	
+	const reset = document.getElementById("reset");
+	reset.addEventListener("click", function () {
+		jumlah = 0;
+		pesan.textContent = "Hitungan kembali ke nol.";
+	});
+
   </script>
 
 </body>
