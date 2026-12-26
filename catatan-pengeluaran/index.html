@@ -68,20 +68,37 @@
       padding: 0;
       list-style: none;
     }
+    #total {
+      margin: 0 0 8px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #f3eefa;
+      font-size: 20px;
+      font-weight: 700;
+    }
     li {
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 12px;
       padding: 12px 0;
       border-bottom: 1px solid #e4dcf0;
     }
     .nama-barang {
+      flex: 1;
       min-width: 0;
       overflow-wrap: anywhere;
     }
     .harga-barang {
       white-space: nowrap;
       font-weight: 600;
+    }
+    .hapus {
+      width: auto;
+      padding: 8px 12px;
+      border: 1px solid #b3261e;
+      background: white;
+      color: #b3261e;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -103,6 +120,7 @@
     </form>
 
     <h2>Daftar pengeluaran</h2>
+    <p id="total" aria-live="polite">Total: Rp 0</p>
     <p id="kosong">Belum ada pengeluaran.</p>
     <ul id="daftar"></ul>
   </main>
@@ -115,6 +133,10 @@
     const peringatan = document.getElementById("peringatan");
     const kosong = document.getElementById("kosong");
     const daftar = document.getElementById("daftar");
+    const total = document.getElementById("total");
+
+    // Semua pengeluaran disimpan di sini
+    let pengeluaran = [];
 
     // Berjalan saat tombol Tambah diklik atau Enter ditekan
     formulir.addEventListener("submit", function (event) {
@@ -136,7 +158,8 @@
         return;
       }
 
-      tambahKeDaftar(namaBarang, Number(angka));
+      pengeluaran.push({ nama: namaBarang, harga: Number(angka) });
+      tampilkan();
 
       // Siap untuk pengeluaran berikutnya
       peringatan.textContent = "";
@@ -144,21 +167,51 @@
       barang.focus();
     });
 
-    // Membuat satu baris baru di daftar
-    function tambahKeDaftar(namaBarang, jumlahHarga) {
+    // Menggambar ulang daftar dan total sesuai isi "pengeluaran"
+    function tampilkan() {
+      daftar.replaceChildren(); // kosongkan daftar dulu
+      let jumlah = 0;
+
+      for (const catatan of pengeluaran) {
+        jumlah = jumlah + catatan.harga;
+        daftar.append(buatBaris(catatan));
+      }
+
+      total.textContent = "Total: " + rupiah(jumlah);
+      kosong.hidden = pengeluaran.length > 0;
+    }
+
+    // Membuat satu baris: nama, harga, dan tombol Hapus
+    function buatBaris(catatan) {
       const baris = document.createElement("li");
 
       const teksNama = document.createElement("span");
       teksNama.className = "nama-barang";
-      teksNama.textContent = namaBarang;
+      teksNama.textContent = catatan.nama;
 
       const teksHarga = document.createElement("span");
       teksHarga.className = "harga-barang";
-      teksHarga.textContent = "Rp " + jumlahHarga.toLocaleString("id-ID");
+      teksHarga.textContent = rupiah(catatan.harga);
 
-      baris.append(teksNama, teksHarga);
-      daftar.append(baris);
-      kosong.hidden = true;
+      const tombolHapus = document.createElement("button");
+      tombolHapus.className = "hapus";
+      tombolHapus.textContent = "Hapus";
+      tombolHapus.setAttribute("aria-label", "Hapus " + catatan.nama);
+      tombolHapus.addEventListener("click", function () {
+        // Simpan semua catatan, kecuali yang ini
+        pengeluaran = pengeluaran.filter(function (isi) {
+          return isi !== catatan;
+        });
+        tampilkan();
+      });
+
+      baris.append(teksNama, teksHarga, tombolHapus);
+      return baris;
+    }
+
+    // Mengubah 15000 menjadi "Rp 15.000"
+    function rupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
     }
   </script>
 
