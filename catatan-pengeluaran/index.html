@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catatan Pengeluaran</title>
+
+  <!-- CSS = tampilan -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: #f3eefa;
+      color: #2a2135;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px;
+      background: white;
+      border-radius: 16px;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: 26px;
+      line-height: 1.2;
+      color: #6b35b0;
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid #8d7fa3;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #6b35b0;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #peringatan {
+      margin: 8px 0 0;
+      color: #b3261e;
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e4dcf0;
+    }
+    .nama-barang {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .harga-barang {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML = isi halaman -->
+  <main>
+    <h1>Catatan Pengeluaran</h1>
+
+    <form id="formulir">
+      <label for="barang">Nama barang</label>
+      <input id="barang" placeholder="Contoh: Nasi goreng" autocomplete="off">
+
+      <label for="harga">Harga (Rp)</label>
+      <input id="harga" placeholder="Contoh: 15.000" inputmode="numeric" autocomplete="off">
+
+      <button>Tambah</button>
+      <p id="peringatan" role="alert"></p>
+    </form>
+
+    <h2>Daftar pengeluaran</h2>
+    <p id="kosong">Belum ada pengeluaran.</p>
+    <ul id="daftar"></ul>
+  </main>
+
+  <!-- JavaScript = perilaku -->
+  <script>
+    const formulir = document.getElementById("formulir");
+    const barang = document.getElementById("barang");
+    const harga = document.getElementById("harga");
+    const peringatan = document.getElementById("peringatan");
+    const kosong = document.getElementById("kosong");
+    const daftar = document.getElementById("daftar");
+
+    // Berjalan saat tombol Tambah diklik atau Enter ditekan
+    formulir.addEventListener("submit", function (event) {
+      event.preventDefault(); // supaya halaman tidak memuat ulang
+
+      const namaBarang = barang.value.trim();
+      // Buang titik dan spasi, jadi "15.000" dibaca 15000
+      const angka = harga.value.replace(/[.\s]/g, "");
+
+      if (namaBarang === "") {
+        peringatan.textContent = "Isi nama barangnya dulu, ya.";
+        barang.focus();
+        return; // berhenti di sini
+      }
+      // Harga harus berisi angka saja dan lebih dari 0
+      if (!/^\d+$/.test(angka) || Number(angka) === 0) {
+        peringatan.textContent = "Isi harga dengan angka, misalnya 15.000.";
+        harga.focus();
+        return;
+      }
+
+      tambahKeDaftar(namaBarang, Number(angka));
+
+      // Siap untuk pengeluaran berikutnya
+      peringatan.textContent = "";
+      formulir.reset();
+      barang.focus();
+    });
+
+    // Membuat satu baris baru di daftar
+    function tambahKeDaftar(namaBarang, jumlahHarga) {
+      const baris = document.createElement("li");
+
+      const teksNama = document.createElement("span");
+      teksNama.className = "nama-barang";
+      teksNama.textContent = namaBarang;
+
+      const teksHarga = document.createElement("span");
+      teksHarga.className = "harga-barang";
+      teksHarga.textContent = "Rp " + jumlahHarga.toLocaleString("id-ID");
+
+      baris.append(teksNama, teksHarga);
+      daftar.append(baris);
+      kosong.hidden = true;
+    }
+  </script>
+
+</body>
+</html>
