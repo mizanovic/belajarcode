@@ -48,6 +48,10 @@
     <button id="tombol">Pencet aku</button>
 	<button id="reset">Reset</button>
     <p id="pesan" aria-live="polite">Tombolnya belum diklik.</p>
+	
+	<input id="nama" placeholder="Ketik namamu">
+	<button id="sapa">Sapa aku</button>
+	<p id="sapaan"></p>
   </main>
 
   <!-- BAGIAN 3: JavaScript = perilaku (apa yang terjadi saat diklik) -->
@@ -71,6 +75,19 @@
 		jumlah = 0;
 		pesan.textContent = "Hitungan kembali ke nol.";
 	});
+
+	const nama = document.getElementById("nama");
+	const sapa = document.getElementById("sapa");
+	const sapaan = document.getElementById("sapaan");
+
+	sapa.addEventListener("click", function () {
+	if (nama.value === "") {
+		sapaan.textContent = "Isi namamu dulu, ya.";
+	} else {
+    sapaan.textContent = "Halo, " + nama.value + "! Salam kenal.";
+	
+  }
+});
 
   </script>
 
