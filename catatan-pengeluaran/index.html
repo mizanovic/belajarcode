@@ -135,8 +135,12 @@
     const daftar = document.getElementById("daftar");
     const total = document.getElementById("total");
 
-    // Semua pengeluaran disimpan di sini
-    let pengeluaran = [];
+    // Nama tempat penyimpanan di browser
+    const KUNCI = "catatan-pengeluaran";
+
+    // Semua pengeluaran ada di sini, diisi dari simpanan terakhir
+    let pengeluaran = muat();
+    tampilkan();
 
     // Berjalan saat tombol Tambah diklik atau Enter ditekan
     formulir.addEventListener("submit", function (event) {
@@ -159,13 +163,35 @@
       }
 
       pengeluaran.push({ nama: namaBarang, harga: Number(angka) });
+      peringatan.textContent = "";
+      simpan();
       tampilkan();
 
       // Siap untuk pengeluaran berikutnya
-      peringatan.textContent = "";
       formulir.reset();
       barang.focus();
     });
+
+    // Menyimpan catatan ke browser
+    function simpan() {
+      try {
+        // localStorage hanya bisa menyimpan teks, jadi catatan diubah ke teks dulu
+        localStorage.setItem(KUNCI, JSON.stringify(pengeluaran));
+      } catch (error) {
+        peringatan.textContent = "Catatan tidak bisa disimpan di browser ini.";
+      }
+    }
+
+    // Membaca catatan yang tersimpan di browser
+    function muat() {
+      try {
+        const teks = localStorage.getItem(KUNCI);
+        // Kalau belum ada simpanan, mulai dari daftar kosong
+        return teks === null ? [] : JSON.parse(teks);
+      } catch (error) {
+        return [];
+      }
+    }
 
     // Menggambar ulang daftar dan total sesuai isi "pengeluaran"
     function tampilkan() {
@@ -202,6 +228,7 @@
         pengeluaran = pengeluaran.filter(function (isi) {
           return isi !== catatan;
         });
+        simpan();
         tampilkan();
       });
 
