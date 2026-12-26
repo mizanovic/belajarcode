@@ -59,6 +59,9 @@
       font-weight: 600;
       cursor: pointer;
     }
+    button:hover {
+      background: #532490;
+    }
     #peringatan {
       margin: 8px 0 0;
       color: #b3261e;
@@ -100,6 +103,33 @@
       color: #b3261e;
       font-size: 14px;
     }
+    .hapus:hover {
+      background: #b3261e;
+      color: white;
+    }
+    .tanggal {
+      display: block;
+      color: #6a5f7a;
+      font-size: 14px;
+    }
+
+    /* Layar lebar: form di kiri, daftar di kanan */
+    @media (min-width: 760px) {
+      main {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        column-gap: 40px;
+        align-items: start;
+        max-width: 900px;
+        padding: 32px;
+      }
+      h1 {
+        grid-column: 1 / -1;
+      }
+      h2 {
+        margin-top: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -119,10 +149,12 @@
       <p id="peringatan" role="alert"></p>
     </form>
 
-    <h2>Daftar pengeluaran</h2>
-    <p id="total" aria-live="polite">Total: Rp 0</p>
-    <p id="kosong">Belum ada pengeluaran.</p>
-    <ul id="daftar"></ul>
+    <section>
+      <h2>Daftar pengeluaran</h2>
+      <p id="total" aria-live="polite">Total: Rp 0</p>
+      <p id="kosong">Belum ada pengeluaran.</p>
+      <ul id="daftar"></ul>
+    </section>
   </main>
 
   <!-- JavaScript = perilaku -->
@@ -162,7 +194,11 @@
         return;
       }
 
-      pengeluaran.push({ nama: namaBarang, harga: Number(angka) });
+      pengeluaran.push({
+        nama: namaBarang,
+        harga: Number(angka),
+        tanggal: new Date().toISOString() // waktu saat ini
+      });
       peringatan.textContent = "";
       simpan();
       tampilkan();
@@ -215,6 +251,14 @@
       teksNama.className = "nama-barang";
       teksNama.textContent = catatan.nama;
 
+      // Catatan lama belum punya tanggal, jadi dicek dulu
+      if (catatan.tanggal) {
+        const teksTanggal = document.createElement("span");
+        teksTanggal.className = "tanggal";
+        teksTanggal.textContent = formatTanggal(catatan.tanggal);
+        teksNama.append(teksTanggal);
+      }
+
       const teksHarga = document.createElement("span");
       teksHarga.className = "harga-barang";
       teksHarga.textContent = rupiah(catatan.harga);
@@ -234,6 +278,15 @@
 
       baris.append(teksNama, teksHarga, tombolHapus);
       return baris;
+    }
+
+    // Mengubah waktu menjadi tanggal, misalnya "26 Des 2026"
+    function formatTanggal(waktu) {
+      return new Date(waktu).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
     }
 
     // Mengubah 15000 menjadi "Rp 15.000"
